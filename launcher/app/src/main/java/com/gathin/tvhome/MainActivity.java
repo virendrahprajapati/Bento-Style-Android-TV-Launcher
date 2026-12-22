@@ -203,14 +203,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private TextView swipeSub;
     private View bentoBoostCard;
     private TextView bentoBoostTitle, bentoBoostSub, bentoBoostBadge;
-    private View bentoAiTalkCard, bentoAiTalkOrb;
+    private View bentoAiTalkCard;
+    private AiOrbView bentoAiTalkOrb;
     private TextView bentoAiTalkTitle;
-    private ImageView bentoAiTalkWave;
+    private AiWaveView bentoAiTalkWave;
     private boolean bentoForYou = true, bentoSwipe = true, bentoBoost = true, bentoAiTalk = true;
     private String weatherLat = "", weatherLon = "", weatherCity = "";
     private final Handler backPressHandler = new Handler(Looper.getMainLooper());
     private boolean backLongPressed = false;
-    private final Runnable backLongPressRunnable = this::showRecentAppsOverlay;
+    private RecentAppsDialog recentAppsDialog;
+    private AiTalkDialog aiTalkDialog;
+    private final Runnable backLongPressRunnable = () -> {
+        backLongPressed = true;
+        showRecentAppsOverlay();
+    };
     /** The network pill's icon as last set, so a refresh that changes nothing does not lay the top bar out again. */
     private int wifiIcon;
     /** The pills have been filled in once; later resumes refresh them after the first frame. */
@@ -1134,6 +1140,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 break;
         }
         if (openLiveTvAfterBoot()) return;
+        if (bentoAiTalkWave != null) bentoAiTalkWave.setActive(true);
+        if (bentoAiTalkOrb != null) bentoAiTalkOrb.setActive(true);
         updateGreeting();
         updatePanel();
         if (bentoContainer != null) populateBentoContent();
@@ -1175,6 +1183,19 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == AiTalkLauncher.REQUEST_CODE) {
+            if (resultCode == RESULT_OK) {
+                String query = AiTalkLauncher.extractQuery(data);
+                if (query != null) {
+                    handleAiTalkQuery(query);
+                    return;
+                }
+            }
+            if (aiTalkDialog != null && aiTalkDialog.isShowing()) aiTalkDialog.dismiss();
+            if (bentoAiTalkWave != null) bentoAiTalkWave.setFocusedState(bentoAiTalkCard != null && bentoAiTalkCard.isFocused());
+            if (bentoAiTalkOrb != null) bentoAiTalkOrb.setFocusedState(bentoAiTalkCard != null && bentoAiTalkCard.isFocused());
+            return;
+        }
         if (requestCode == LAUNCHER_SETTINGS_REQUEST && resultCode == RESULT_OK
                 && data != null && data.getBooleanExtra(LauncherSettingsActivity.EXTRA_REORDER, false)) {
             getIntent().putExtra(LauncherSettingsActivity.EXTRA_REORDER, true);
@@ -1334,6 +1355,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (gameDay != null) gameDay.stop();
         handler.removeCallbacks(turnTick);
         if (diya != null) diya.stop();
+        if (bentoAiTalkWave != null) bentoAiTalkWave.setActive(false);
+        if (bentoAiTalkOrb != null) bentoAiTalkOrb.setActive(false);
         cancelPendingFocusScroll();
         // Nothing of ours stays on screen over another app; an undecided prompt simply returns next time.
         if (cardPrompt != null) cardPrompt.dismiss();
@@ -1792,6 +1815,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     public boolean onKeyLongPress(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
+            backLongPressed = true;
             backPressHandler.removeCallbacks(backLongPressRunnable);
             showRecentAppsOverlay();
             return true;
@@ -1802,9 +1826,54 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     void showRecentAppsOverlay() {
         if (isFinishing() || isDestroyed()) return;
         try {
-            RecentAppsDialog dialog = new RecentAppsDialog(this);
-            dialog.show();
+            if (recentAppsDialog != null && recentAppsDialog.isShowing()) return;
+            recentAppsDialog = new RecentAppsDialog(this);
+            recentAppsDialog.setOnDismissListener(d -> recentAppsDialog = null);
+            recentAppsDialog.show();
         } catch (Exception ignored) {
+        }
+    }
+
+    private void startAiTalkSession() {
+        if (isFinishing() || isDestroyed()) return;
+        if (bentoAiTalkWave != null) bentoAiTalkWave.setFocusedState(true);
+        if (bentoAiTalkOrb != null) bentoAiTalkOrb.setFocusedState(true);
+        AiTalkLauncher.open(this);
+    }
+
+    private void handleAiTalkQuery(String query) {
+        String cmdResult = AiTalkLauncher.tryRunCommand(this, query, adapter, this::optimizeRam, this::showInputs);
+        ensureAiTalkDialog();
+        if (cmdResult != null) {
+            aiTalkDialog.showAnswer(query, cmdResult, true);
+            return;
+        }
+        aiTalkDialog.showWaiting("AI Talk · Waiting for answer...", query);
+        AiTalkLauncher.fetchAnswer(query, answer -> {
+            if (isFinishing() || isDestroyed()) return;
+            if (aiTalkDialog != null && aiTalkDialog.isShowing()) {
+                aiTalkDialog.showAnswer(query, answer, false);
+            }
+            if (bentoAiTalkWave != null) bentoAiTalkWave.setFocusedState(bentoAiTalkCard != null && bentoAiTalkCard.isFocused());
+            if (bentoAiTalkOrb != null) bentoAiTalkOrb.setFocusedState(bentoAiTalkCard != null && bentoAiTalkCard.isFocused());
+        });
+    }
+
+    private void ensureAiTalkDialog() {
+        if (aiTalkDialog == null) {
+            aiTalkDialog = new AiTalkDialog(this, new AiTalkDialog.Actions() {
+                @Override public void onAskAgain() {
+                    startAiTalkSession();
+                }
+
+                @Override public void onSearchYouTube(String query) {
+                    AiTalkLauncher.searchYouTube(MainActivity.this, query);
+                }
+            });
+            aiTalkDialog.setOnDismissListener(d -> {
+                if (bentoAiTalkWave != null) bentoAiTalkWave.setFocusedState(bentoAiTalkCard != null && bentoAiTalkCard.isFocused());
+                if (bentoAiTalkOrb != null) bentoAiTalkOrb.setFocusedState(bentoAiTalkCard != null && bentoAiTalkCard.isFocused());
+            });
         }
     }
 
@@ -1883,10 +1952,17 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         bentoAiTalkOrb = findViewById(R.id.bentoAiTalkOrb);
         if (bentoAiTalkCard != null) {
             bentoAiTalkCard.setVisibility(bentoAiTalk ? View.VISIBLE : View.GONE);
-            bentoAiTalkCard.setOnClickListener(v -> AiTalkLauncher.open(this));
-            bentoAiTalkCard.setOnFocusChangeListener((view, focused) -> view.animate()
-                    .scaleX(focused ? 1.025f : 1f).scaleY(focused ? 1.025f : 1f)
-                    .setDuration(reducedMotion ? Motion.REDUCED_MS : 150).start());
+            bentoAiTalkCard.setOnClickListener(v -> startAiTalkSession());
+            bentoAiTalkCard.setOnFocusChangeListener((view, focused) -> {
+                view.animate()
+                        .scaleX(focused ? 1.025f : 1f).scaleY(focused ? 1.025f : 1f)
+                        .setDuration(reducedMotion ? Motion.REDUCED_MS : 150).start();
+                if (bentoAiTalkWave != null) bentoAiTalkWave.setFocusedState(focused);
+                if (bentoAiTalkOrb != null) bentoAiTalkOrb.setFocusedState(focused);
+            });
+            boolean initiallyFocused = bentoAiTalkCard.isFocused();
+            if (bentoAiTalkWave != null) bentoAiTalkWave.setFocusedState(initiallyFocused);
+            if (bentoAiTalkOrb != null) bentoAiTalkOrb.setFocusedState(initiallyFocused);
         }
     }
 

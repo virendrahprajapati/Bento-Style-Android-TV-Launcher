@@ -21,12 +21,14 @@ public final class OttLauncher {
                 if (!item.providerPkg.isEmpty()) deep.setPackage(item.providerPkg);
                 if (deep.resolveActivity(ctx.getPackageManager()) != null) {
                     ctx.startActivity(deep);
+                    if (!item.providerPkg.isEmpty()) LastOpened.record(ctx, item.providerPkg);
                     return;
                 }
                 // Try without explicit package in case provider alias differs on device.
                 deep.setPackage(null);
                 if (deep.resolveActivity(ctx.getPackageManager()) != null) {
                     ctx.startActivity(deep);
+                    if (!item.providerPkg.isEmpty()) LastOpened.record(ctx, item.providerPkg);
                     return;
                 }
             } catch (Exception ignored) {

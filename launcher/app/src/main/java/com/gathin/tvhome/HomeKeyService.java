@@ -93,6 +93,7 @@ public class HomeKeyService extends AccessibilityService {
     /** The bound helper, so the opt-in broadcast can arm it without waiting for a new connection. */
     private static HomeKeyService running;
     private long backDownServiceTime = 0;
+    private boolean backLongFired = false;
 
     @Override
     protected void onServiceConnected() {
@@ -292,8 +293,12 @@ public class HomeKeyService extends AccessibilityService {
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 if (event.getRepeatCount() == 0) {
                     backDownServiceTime = SystemClock.elapsedRealtime();
+                    backLongFired = false;
+                } else if (backLongFired) {
+                    return true; // Swallow extra repeats after Recent Apps has already opened.
                 } else if (backDownServiceTime > 0 && SystemClock.elapsedRealtime() - backDownServiceTime > 450) {
                     backDownServiceTime = 0;
+                    backLongFired = true;
                     Intent recentIntent = new Intent(this, MainActivity.class);
                     recentIntent.setAction("com.gathin.tvhome.action.SHOW_RECENTS");
                     recentIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
@@ -301,7 +306,10 @@ public class HomeKeyService extends AccessibilityService {
                     return true;
                 }
             } else if (event.getAction() == KeyEvent.ACTION_UP) {
+                boolean swallow = backLongFired;
                 backDownServiceTime = 0;
+                backLongFired = false;
+                if (swallow) return true;
             }
         }
         if (homeLongPressHome && event.getKeyCode() == KeyEvent.KEYCODE_HOME) {
@@ -344,13 +352,9 @@ public class HomeKeyService extends AccessibilityService {
             openHome();
             return;
         }
-        // stock_home_redirect: the firmware turned the stock launcher back on and its home screen came up.
-        CharSequence pkg = event.getPackageName();
+        // stock_home_redirect: only redirect the stock launcher's actual HOME activities, never its
+        // quick-settings / dashboard sidebar or other overlay dialogs hosted in the same package.
         CharSequence cls = event.getClassName();
-        if (!stockHomePackage.isEmpty() && pkg != null && stockHomePackage.equals(pkg.toString())) {
-            openHome();
-            return;
-        }
         if (!stockHome.isEmpty() && cls != null && stockHome.contains(cls.toString())) openHome();
     }
 

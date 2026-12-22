@@ -13,6 +13,7 @@ import java.util.Locale;
  */
 final class LastOpened {
     private static final String PREFS = "last_opened";
+    private static final String KEY_RECENTS_CLEARED_AT = "__recents_cleared_at__";
 
     private LastOpened() {
     }
@@ -20,6 +21,16 @@ final class LastOpened {
     /** Notes that Home just opened this app. */
     static void record(Context ctx, String pkg) {
         prefs(ctx).edit().putLong(pkg, System.currentTimeMillis()).apply();
+    }
+
+    /** Records when the user cleared Recent Apps so older history is hidden until apps reopen. */
+    static void markRecentsCleared(Context ctx) {
+        prefs(ctx).edit().putLong(KEY_RECENTS_CLEARED_AT, System.currentTimeMillis()).apply();
+    }
+
+    /** Timestamp of the last Recent Apps clear, or 0 if never cleared. */
+    static long getRecentsClearedAt(Context ctx) {
+        return prefs(ctx).getLong(KEY_RECENTS_CLEARED_AT, 0L);
     }
 
     /** Milliseconds since the epoch, or 0 when Home never opened the app. */

@@ -80,7 +80,8 @@ A Bento dashboard home screen by default (`bento_home: true`), plus the classic 
 |---|---|
 | **Bento Home dashboard** | Greeting (account-based when configured), clock, date, live **Open-Meteo Weather**, Ethernet/Wi-Fi and Settings inside a frosted glass hero card. |
 | **For You & Swipe Discover** | Live OTT recommendations and a 12-card Like/Pass rating deck that learns your taste and deep-links straight into installed streaming apps. |
-| **RAM Boost & AI Talk** | One-press background RAM cleaner (real measured MB) and a universal **AI Talk** trigger for Android TV Assistant / Gemini. |
+| **RAM Boost & AI Talk** | One-press background RAM cleaner (real measured MB) and **AI Talk** linked to Google TV Gemini / Assistant (`showAssist` + `RECOGNIZE_SPEECH` fallback, live animated orb/wave, direct TV commands, and top-of-screen answer overlay). |
+| **Recent Apps switcher** | Long-press Back opens a real Recent Apps overlay backed by `UsageStatsManager` / `LastOpened`, live running-process checks, and real measured MB freed on **Close All Apps**. |
 | **Frosted-glass dock** | A 6-column single-row dock with one floating glass highlight (plus the full multi-row grid in classic themes). |
 | **Themes and module cards** | Themes change colours, wallpaper, dock and layout without a rebuild; standalone **Bento Picks** add-on ships in [`addons/`](addons/). |
 | **Classic Apple TV mode** | Set `"bento_home": false` (e.g. `themes/glass`) for the pitch-black home with top shelf, ambient glow and Clock screensaver. |
@@ -251,7 +252,7 @@ debloat list. What the audit cannot do is prove intent: [docs/privacy.md](docs/p
 
 ## The launcher
 
-A fast native home screen for Android TV built on [CleanYourTV](https://github.com/Gathin23/cleanyourtv): **under 1 MB** (~593 KB release APK), plain Java, built for Android TV / Google TV sets (`minSdk` 26 / Android 8.0+). Includes the Bento Home dashboard by default (`bento_home: true`) with live OTT **For You** recommendations, **Discover Swipe**, live **Open-Meteo Weather**, **RAM Boost**, and **AI Talk** (Google Assistant / Gemini trigger), while still supporting the classic Apple TV layout (`bento_home: false`).
+A fast native home screen for Android TV built on [CleanYourTV](https://github.com/Gathin23/cleanyourtv): **under 1 MB** (~600 KB release APK), plain Java, built for Android TV / Google TV sets (`minSdk` 26 / Android 8.0+). Includes the Bento Home dashboard by default (`bento_home: true`) with live OTT **For You** recommendations, **Discover Swipe**, live **Open-Meteo Weather**, **RAM Boost**, **AI Talk** (Google TV Gemini / Assistant trigger with live animated orb/wave and top-of-screen answer overlay), and a real **Recent Apps** switcher (long-press Back), while still supporting the classic Apple TV layout (`bento_home: false`).
 
 | What | How it works |
 |---|---|
@@ -269,6 +270,13 @@ A fast native home screen for Android TV built on [CleanYourTV](https://github.c
 
 **More:** [docs/launcher.md](docs/launcher.md) has the launcher settings page row by row, changing the
 default home, the languages, remote keys, the Clock screensaver, navigation and building it yourself.
+
+### Recent corrections
+
+- **AI Talk linked to Gemini:** Uses Android's `Activity.showAssist(null)` to invoke Google TV Gemini / Assistant directly, with a Katniss `RECOGNIZE_SPEECH` fallback, direct TV commands (RAM Boost, Inputs, open apps, YouTube search), DuckDuckGo/Wikipedia live answers inside the top-of-screen `AiTalkDialog`, and live animated `AiOrbView` / `AiWaveView` widgets on the Bento card.
+- **Real Recent Apps switcher:** Replaced placeholder data with real recently used apps from `UsageStatsManager` (when `PACKAGE_USAGE_STATS` is granted via ADB `appops`) merged with launcher `LastOpened` history, live running-process checks, clear-history timestamp tracking, and real measured MB freed on **Close All Apps**.
+- **Top bar UI alignment:** Standardized `36dp` height, min/max widths, padding, margins, gravity, and `bento_mini_pill_bg` across the Inputs, Wi-Fi, VPN, Reorder, and Library pills.
+- **Settings & Recent Apps stay open:** Restricted `HomeKeyService`'s `stock_home_redirect` to actual stock `HOME` activities so Quick Settings/dashboard overlays are never kicked back to Home, and added `backLongFired` and duplicate-dialog guards so long-press Back does not immediately dismiss Recent Apps.
 
 ## Restoring your TV
 

@@ -340,21 +340,40 @@
                     <TextView
                         android:id="@+id/btnInputs"
                         style="@style/TopButton"
-                        android:visibility="gone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:minWidth="96dp"
+                        android:minHeight="36dp"
+                        android:maxWidth="140dp"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginEnd="8dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="14dp"
+                        android:background="@drawable/bento_mini_pill_bg"
+                        android:gravity="center"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:textSize="12sp"
                         android:text="@string/inputs"
                         android:drawableStart="@drawable/ic_input"
+                        android:drawablePadding="6dp"
+                        android:visibility="gone"
                         android:nextFocusDown="@+id/grid" />
 
                     <TextView
                         android:id="@+id/btnWifi"
                         style="@style/TopButton"
+                        android:layout_width="wrap_content"
                         android:layout_height="36dp"
+                        android:minWidth="96dp"
                         android:minHeight="36dp"
+                        android:maxWidth="140dp"
                         android:layout_marginStart="0dp"
+                        android:layout_marginEnd="8dp"
                         android:paddingStart="12dp"
                         android:paddingEnd="14dp"
-                        android:maxWidth="170dp"
                         android:background="@drawable/bento_mini_pill_bg"
+                        android:gravity="center"
                         android:singleLine="true"
                         android:ellipsize="end"
                         android:textSize="12sp"
@@ -366,6 +385,16 @@
                     <TextView
                         android:id="@+id/btnVpn"
                         style="@style/TopButton"
+                        android:layout_height="36dp"
+                        android:minHeight="36dp"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginEnd="8dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="14dp"
+                        android:background="@drawable/bento_mini_pill_bg"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:drawablePadding="6dp"
                         android:visibility="gone"
                         android:singleLine="true"
                         android:text="@string/vpn"
@@ -374,6 +403,19 @@
                     <TextView
                         android:id="@+id/btnReorder"
                         style="@style/TopButtonIcon"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:minWidth="36dp"
+                        android:minHeight="36dp"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginEnd="8dp"
+                        android:paddingStart="7dp"
+                        android:paddingEnd="7dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:background="@drawable/bento_mini_pill_bg"
+                        android:gravity="center"
+                        android:drawablePadding="0dp"
                         android:visibility="gone"
                         android:contentDescription="@string/reorder"
                         android:drawableStart="@drawable/ic_swap_vert"
@@ -382,6 +424,19 @@
                     <TextView
                         android:id="@+id/btnLibraryTop"
                         style="@style/TopButtonIcon"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:minWidth="36dp"
+                        android:minHeight="36dp"
+                        android:layout_marginStart="0dp"
+                        android:layout_marginEnd="8dp"
+                        android:paddingStart="7dp"
+                        android:paddingEnd="7dp"
+                        android:paddingTop="0dp"
+                        android:paddingBottom="0dp"
+                        android:background="@drawable/bento_mini_pill_bg"
+                        android:gravity="center"
+                        android:drawablePadding="0dp"
                         android:visibility="gone"
                         android:contentDescription="@string/app_library"
                         android:drawableStart="@drawable/ic_apps_pill"
@@ -941,23 +996,21 @@
                                 android:textSize="11sp"
                                 android:fontFamily="@string/font_regular" />
 
-                            <ImageView
+                            <com.gathin.tvhome.AiWaveView
                                 android:id="@+id/bentoAiTalkWave"
-                                android:layout_width="124dp"
-                                android:layout_height="14dp"
-                                android:layout_marginTop="6dp"
-                                android:src="@drawable/bento_wave"
-                                android:scaleType="fitStart"
-                                android:contentDescription="@null" />
+                                android:layout_width="136dp"
+                                android:layout_height="22dp"
+                                android:layout_marginTop="4dp"
+                                android:importantForAccessibility="no" />
                         </LinearLayout>
 
-                        <View
+                        <com.gathin.tvhome.AiOrbView
                             android:id="@+id/bentoAiTalkOrb"
-                            android:layout_width="84dp"
-                            android:layout_height="84dp"
+                            android:layout_width="96dp"
+                            android:layout_height="96dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
-                            android:background="@drawable/bento_orb" />
+                            android:importantForAccessibility="no" />
                     </RelativeLayout>
                 </LinearLayout>
             </LinearLayout>
