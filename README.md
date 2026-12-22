@@ -7,6 +7,10 @@
   <a href="https://github.com/Gathin23/cleanyourtv"><img src="https://img.shields.io/badge/upstream-Gathin23%2Fcleanyourtv-blue?style=flat&labelColor=15181e" alt="Upstream CleanYourTV"></a>
 </p>
 
+<p align="center">
+  <img src="docs/bento-home.jpg" alt="Bento-For-You home screen on Android TV with live weather, For You picks, Swipe Discover, RAM Boost, AI Talk, and a frosted-glass dock" width="800">
+</p>
+
 ## Start here
 
 | You have | Go to |
@@ -70,31 +74,30 @@ screenshots pulled from the TV. With this repo as context it takes about fifteen
 
 ## What you get
 
-A home screen that looks like an Apple TV and gets out of the way:
+A Bento dashboard home screen by default (`bento_home: true`), plus the classic Apple TV-style layout (`bento_home: false`):
 
 | Part | What it looks like |
 |---|---|
-| **A pitch-black home** | A dock of your four favourite apps in a rounded band, where Apple TV puts it. |
-| **A top shelf** | Names the focused app in large type, with an ambient glow in a colour taken from its artwork. |
-| **The rest of your apps in a grid** | Slides up when you press Down. |
-| **One floating glass highlight** | Springs from tile to tile. The focused tile lifts and shows its name. |
-| **Three frosted buttons** | Inputs (HDMI ports under the names you gave them in the TV's settings, AV, Live TV), Wi-Fi or Ethernet with the network name, Settings. |
-| **A greeting, a thin clock and the date** | In [Outfit](https://fonts.google.com/specimen/Outfit), and a matching Clock screensaver. Set `show_stats` in config or a theme for one line under the clock: CPU, free memory and free storage. It stays off unless you turn it on, and it refreshes only while Home is on screen. |
-| **Themes and module cards** | Themes change colours, wallpaper, dock and columns without a rebuild, and module cards let other apps plug a tile in, only with your say-so. |
+| **Bento Home dashboard** | Greeting (account-based when configured), clock, date, live **Open-Meteo Weather**, Ethernet/Wi-Fi and Settings inside a frosted glass hero card. |
+| **For You & Swipe Discover** | Live OTT recommendations and a 12-card Like/Pass rating deck that learns your taste and deep-links straight into installed streaming apps. |
+| **RAM Boost & AI Talk** | One-press background RAM cleaner (real measured MB) and a universal **AI Talk** trigger for Android TV Assistant / Gemini. |
+| **Frosted-glass dock** | A 6-column single-row dock with one floating glass highlight (plus the full multi-row grid in classic themes). |
+| **Themes and module cards** | Themes change colours, wallpaper, dock and layout without a rebuild; standalone **Bento Picks** add-on ships in [`addons/`](addons/). |
+| **Classic Apple TV mode** | Set `"bento_home": false` (e.g. `themes/glass`) for the pitch-black home with top shelf, ambient glow and Clock screensaver. |
 
 And a TV that stops working against you: no sponsored rows, no "Discover" nags, no analytics
 phoning home, no apps you never asked for.
 
 | | |
 |---|---|
-| ![The top shelf names the focused app over an ambient glow in its colour](docs/focus-2-up-netflix.png) | ![The Inputs popup: HDMI ports with what is connected, AV and Live TV](docs/inputs-menu.jpg) |
-| *Top shelf and ambient glow* | *Inputs: HDMI with connection state, AV, Live TV* |
-| ![The grid with the glass highlight on a tile and its name beneath](docs/focus-1-fancode.png) | ![The Clock screensaver: a thin clock drifting over the glow](docs/clock-screensaver.png) |
-| *The grid, one glass highlight, the tile's name* | *Clock screensaver, drifts so nothing burns in* |
-| ![The aurora theme: a wallpaper and tinted pills, pushed without a rebuild](themes/aurora/screenshot.jpg) | ![Six columns and a six-app dock from a theme's config.json](themes/six-columns/screenshot.jpg) |
-| *Aurora theme, pushed with `tools/theme.sh`* | *Six columns and a six-app dock, same launcher* |
-| ![Moving a tile: held OK, chose Move, the tile is picked up and the others dim](docs/tile-move.jpg) | ![The App library: installed apps, one press adds an app back to Home](docs/app-library.jpg) |
-| *With `tile_menu`, hold OK on a tile, Move: arrows carry it, Back puts it down* | *App library: one press puts a removed app back on Home* |
+| ![Bento Home dashboard with live weather, For You, Swipe, Boost, AI Talk, and dock](docs/bento-home.jpg) | ![For You live OTT recommendations screen](docs/switches/bento_for_you.jpg) |
+| *Bento Home dashboard (default)* | *For You: personalized OTT picks* |
+| ![Discover Swipe 12-card rating deck](docs/switches/bento_swipe.jpg) | ![RAM Boost card showing real freed memory](docs/switches/bento_boost.jpg) |
+| *Swipe: Like / Pass taste deck* | *System Boost: real RAM cleanup* |
+| ![AI Talk card focused on Bento Home](docs/switches/bento_ai_talk.jpg) | ![Bento Picks standalone add-on](addons/bento-for-you/screenshot.jpg) |
+| *AI Talk: Google Assistant / Gemini* | *Bento Picks module-card add-on* |
+| ![The aurora theme: a wallpaper and tinted pills, pushed without a rebuild](themes/aurora/screenshot.jpg) | ![The Clock screensaver: a thin clock drifting over the glow](docs/clock-screensaver.png) |
+| *Aurora theme, pushed with `tools/theme.sh`* | *Clock screensaver, drifts so nothing burns in* |
 
 ## Supported TVs
 
@@ -105,7 +108,7 @@ Anything running **Android TV** or **Google TV**.
 | **Android TV, Google TV** | The debloat and the launcher. |
 | **Fire TV** | The debloat half only, since Fire OS will not hand Home to a third-party launcher. And on the 2015 Fire TV Box (Fire OS 5) even that half fails: every `pm` route is refused. |
 | **A few China-market TCL sets** | They refuse to install any launcher at all; their lists say so in the header. |
-| **Samsung (Tizen), LG (webOS), Roku, Vizio, Hisense VIDAA** | Not supported (no ADB). Turn off the tracking instead: [cleanyour.tv/not-android](https://cleanyour.tv/not-android). See [SHOWCASE.md](SHOWCASE.md#other-platforms-fire-tv-and-lg-webos) for four webOS ports, and [docs/devices/samsung-tizen.md](docs/devices/samsung-tizen.md) for what a 2021 Samsung set answers over Wi-Fi (no ADB, so no `pm disable-user`) if you are weighing a Tizen port. |
+| **Samsung (Tizen), LG (webOS), Roku, Vizio, Hisense VIDAA** | Not supported (no ADB). Turn off the tracking instead: [cleanyour.tv/not-android](https://cleanyour.tv/not-android). See [upstream SHOWCASE.md](https://github.com/Gathin23/cleanyourtv/blob/main/SHOWCASE.md#other-platforms-fire-tv-and-lg-webos) for four webOS ports, and [docs/devices/samsung-tizen.md](docs/devices/samsung-tizen.md) for what a 2021 Samsung set answers over Wi-Fi (no ADB, so no `pm disable-user`) if you are weighing a Tizen port. |
 
 Tested lists from contributors, one folder per model in [`examples/`](examples/). The brands with the
 most lists, each linked to its models on the website:
