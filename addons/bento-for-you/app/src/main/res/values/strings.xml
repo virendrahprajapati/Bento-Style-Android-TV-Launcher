@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bento Picks</string>
+    <string name="subtitle">Live OTT picks with Like / Pass taste learning</string>
+    <string name="loading">Loading recommendations…</string>
+    <string name="offline">Could not load picks. Check internet connection.</string>
+    <string name="btn_watch">Watch on OTT</string>
+    <string name="btn_like">Like</string>
+    <string name="btn_pass">Pass</string>
+    <string name="btn_open_launcher_fy">Open For You in Launcher</string>
+</resources>

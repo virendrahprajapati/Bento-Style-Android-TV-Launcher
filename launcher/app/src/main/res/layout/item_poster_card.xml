@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/posterRoot"
+    android:layout_width="124dp"
+    android:layout_height="182dp"
+    android:layout_marginEnd="12dp"
+    android:background="@drawable/bento_poster_bg"
+    android:foreground="@drawable/poster_card_fg"
+    android:focusable="true"
+    android:clickable="true">
+
+    <ImageView
+        android:id="@+id/posterImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:contentDescription="@null"
+        tools:background="@drawable/bento_boost_art_back" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bento_poster_scrim" />
+
+    <TextView
+        android:id="@+id/posterRating"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="8dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:background="#B3000000"
+        android:textColor="#FFFFD54F"
+        android:textSize="11sp"
+        android:fontFamily="@string/font_medium"
+        tools:text="★ 8.8" />
+</FrameLayout>

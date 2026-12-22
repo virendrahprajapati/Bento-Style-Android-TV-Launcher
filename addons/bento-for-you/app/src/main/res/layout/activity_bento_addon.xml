@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#090C14"
+    android:orientation="vertical"
+    android:padding="44dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textColor="#FFFFFFFF"
+        android:textSize="32sp"
+        android:fontFamily="sans-serif-light" />
+
+    <TextView
+        android:id="@+id/addonStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/subtitle"
+        android:textColor="#B3FFFFFF"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/addonCard"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="24dp"
+        android:background="#18FFFFFF"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <TextView
+            android:id="@+id/addonProvider"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FF9FA8DA"
+            android:textSize="13sp"
+            android:textAllCaps="true"
+            android:letterSpacing="0.14" />
+
+        <TextView
+            android:id="@+id/addonTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/loading"
+            android:textColor="#FFFFFFFF"
+            android:textSize="28sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:id="@+id/addonMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#CCFFFFFF"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/addonOverview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="14dp"
+            android:textColor="#B3FFFFFF"
+            android:textSize="16sp"
+            android:maxLines="4"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnAddonPass"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/btn_pass"
+                android:layout_marginEnd="14dp" />
+
+            <Button
+                android:id="@+id/btnAddonWatch"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/btn_watch"
+                android:layout_marginEnd="14dp" />
+
+            <Button
+                android:id="@+id/btnAddonLike"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="@string/btn_like" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
