@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/virendrahprajapati/Bento-For-You/stargazers"><img src="https://img.shields.io/github/stars/virendrahprajapati/Bento-For-You?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="Stars"></a>
+  <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/stargazers"><img src="https://img.shields.io/github/stars/virendrahprajapati/Bento-Style-Android-TV-Launcher?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="Stars"></a>
   <a href="https://github.com/Gathin23/cleanyourtv"><img src="https://img.shields.io/badge/upstream-Gathin23%2Fcleanyourtv-blue?style=flat&labelColor=15181e" alt="Upstream CleanYourTV"></a>
 </p>
 
@@ -63,7 +63,7 @@ Any of these work: Claude Code (on [0G Private Computer](https://pc.0g.ai/?utm_s
 | Where | What to do |
 |---|---|
 | **1. On the TV** | Settings → Device Preferences → About → press OK on **Build** seven times → back → Developer options → **USB debugging** on. If you see a Network or ADB debugging toggle, turn that on too. Keep the TV on. |
-| **2. On your computer** | Clone the repo and open that folder in your assistant (`git clone https://github.com/virendrahprajapati/Bento-For-You`), then paste [`PROMPT.md`](PROMPT.md) and fill in your TV model. |
+| **2. On your computer** | Clone the repo and open that folder in your assistant (`git clone https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher`), then paste [`PROMPT.md`](PROMPT.md) and fill in your TV model. |
 | **3. Follow along** | Accept "Allow USB debugging?" on the TV, then answer the checklist: which apps you use, the dock size and app order, whether to keep the voice assistant, Chromecast and updates. |
 
 Cloning matters: the assistant reuses this repo's `tools/disable.sh` and `launcher/build-and-install.sh`
@@ -438,13 +438,13 @@ control what goes on your TV. That needs the JDK and Android SDK named there. No
 
 ## Contributing
 
-Contributions (especially tested TV debloat lists in `examples/` and Bento improvements) are welcome via pull requests on [virendrahprajapati/Bento-For-You](https://github.com/virendrahprajapati/Bento-For-You). See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+Contributions (especially tested TV debloat lists in `examples/` and Bento improvements) are welcome via pull requests on [virendrahprajapati/Bento-Style-Android-TV-Launcher](https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher). See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 
 ## Contact
 
 | For | Where |
 |---|---|
-| **Issues & Questions** | [GitHub Issues](https://github.com/virendrahprajapati/Bento-For-You/issues) |
+| **Issues & Questions** | [GitHub Issues](https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/issues) |
 | **Security issues** | Report privately via [`SECURITY.md`](SECURITY.md) |
 
 ## Legal
