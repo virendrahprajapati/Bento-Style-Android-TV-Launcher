@@ -103,6 +103,15 @@
                     android:textSize="14sp"
                     android:fontFamily="@string/font_regular"
                     tools:text="Sample overview text shown only in Android Studio layout preview." />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="OK to watch  ·  Hold OK to mark Watched"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="12sp"
+                    android:fontFamily="@string/font_regular" />
             </LinearLayout>
 
             <!-- Loading indicator -->
@@ -169,7 +178,52 @@
                 tools:itemCount="7"
                 tools:listitem="@layout/item_poster_card" />
 
-            <!-- Row 2: Because you like <Top Genre> -->
+            <!-- Row 2: Today's Trending (daily updated live from JustWatch TRENDING) -->
+            <LinearLayout
+                android:id="@+id/fyRowTrendingHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/fyRowTrendingTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Today's Trending"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="16sp"
+                    android:fontFamily="@string/font_medium" />
+
+                <TextView
+                    android:id="@+id/fyRowTrendingCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="#99FFFFFF"
+                    android:textSize="13sp"
+                    android:fontFamily="@string/font_regular" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/fyRowTrendingList"
+                android:layout_width="match_parent"
+                android:layout_height="196dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:visibility="gone"
+                tools:visibility="visible"
+                tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:orientation="horizontal"
+                tools:itemCount="7"
+                tools:listitem="@layout/item_poster_card" />
+
+            <!-- Row 3: Because you like <Top Genre> -->
             <LinearLayout
                 android:id="@+id/fyRow2Header"
                 android:layout_width="match_parent"
@@ -303,6 +357,45 @@
                 tools:orientation="horizontal"
                 tools:itemCount="7"
                 tools:listitem="@layout/item_poster_card" />
+
+            <!-- Row 6: Watched (shown at the bottom once at least one title is marked Watched) -->
+            <LinearLayout
+                android:id="@+id/fyRowWatchedHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/fyRowWatchedTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Watched"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="16sp"
+                    android:fontFamily="@string/font_medium" />
+
+                <TextView
+                    android:id="@+id/fyRowWatchedCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="#99FFFFFF"
+                    android:textSize="13sp"
+                    android:fontFamily="@string/font_regular" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/fyRowWatchedList"
+                android:layout_width="match_parent"
+                android:layout_height="196dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

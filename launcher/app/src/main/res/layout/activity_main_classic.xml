@@ -10,7 +10,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <com.gathin.tvhome.SkyView
+    <com.virendra.bentotv.SkyView
         android:id="@+id/sky"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -376,7 +376,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <com.gathin.tvhome.GlassView
+    <com.virendra.bentotv.GlassView
         android:id="@+id/glass"
         android:layout_width="10dp"
         android:layout_height="10dp"

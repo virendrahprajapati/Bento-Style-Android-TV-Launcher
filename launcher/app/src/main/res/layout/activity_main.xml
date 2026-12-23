@@ -7,7 +7,7 @@
     android:background="@drawable/bento_backdrop">
 
     <!-- Cool frosted blue-slate base beneath ambient glow and optional wallpaper. -->
-    <com.gathin.tvhome.SkyView
+    <com.virendra.bentotv.SkyView
         android:id="@+id/sky"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -996,7 +996,7 @@
                                 android:textSize="11sp"
                                 android:fontFamily="@string/font_regular" />
 
-                            <com.gathin.tvhome.AiWaveView
+                            <com.virendra.bentotv.AiWaveView
                                 android:id="@+id/bentoAiTalkWave"
                                 android:layout_width="136dp"
                                 android:layout_height="22dp"
@@ -1004,7 +1004,7 @@
                                 android:importantForAccessibility="no" />
                         </LinearLayout>
 
-                        <com.gathin.tvhome.AiOrbView
+                        <com.virendra.bentotv.AiOrbView
                             android:id="@+id/bentoAiTalkOrb"
                             android:layout_width="96dp"
                             android:layout_height="96dp"
@@ -1046,7 +1046,7 @@
     </LinearLayout>
 
     <!-- Single floating glass focus highlight that springs between dock tiles. -->
-    <com.gathin.tvhome.GlassView
+    <com.virendra.bentotv.GlassView
         android:id="@+id/glass"
         android:layout_width="10dp"
         android:layout_height="10dp"

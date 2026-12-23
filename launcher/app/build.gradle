@@ -3,16 +3,16 @@ plugins {
 }
 
 android {
-    namespace 'com.gathin.tvhome'
+    namespace 'com.virendra.bentotv'
     compileSdk 34
 
     defaultConfig {
         // Opt-in identity for firmware with a package-name HOME allowlist; see docs/devices/xiaomi-mitv-aetp0-dofus.md.
-        applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.gathin.tvhome')
+        applicationId providers.gradleProperty('launcherApplicationId').getOrElse('com.virendra.bentotv')
         minSdk 26
         targetSdk 34
-        versionCode 10
-        versionName '3.1'
+        versionCode 1
+        versionName '1.0.0'
     }
 
     buildTypes {

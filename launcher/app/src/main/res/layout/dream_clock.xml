@@ -95,7 +95,7 @@
     </LinearLayout>
 
     <!-- Layer 3: Depth Cutout (Mountain Ridge & Moon that overlaps the clock base!) -->
-    <com.gathin.tvhome.DepthCutoutView
+    <com.virendra.bentotv.DepthCutoutView
         android:id="@+id/depthCutout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
