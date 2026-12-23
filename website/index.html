@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bento TV — Calm, Lightweight Launcher for Android TV</title>
+  <meta name="description" content="Bento TV (com.virendra.bentotv) is a lightweight (~628 KB), bento-style Android TV & Google TV launcher paired with a safe, reversible debloat toolkit. Forked from Gathin23/cleanyourtv.">
+  <meta property="og:title" content="Bento TV — Android TV Launcher">
+  <meta property="og:description" content="Bento Home dashboard, Live Weather, For You OTT picks, Discover Swipe, RAM Boost, AI Talk, and a real Recent Apps switcher in ~628 KB.">
+  <meta property="og:image" content="assets/bento-home.jpg">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" type="image/jpeg" href="assets/icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/icon.jpg" alt="" class="brand-icon" width="28" height="28">
+        <span>Bento TV</span>
+      </a>
+      <div class="nav-links">
+        <a href="#two-parts">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/releases/tag/v1.0.0" target="_blank" rel="noreferrer">Download v1.0.0</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div class="badge-row">
+        <span class="pill pill-accent">v1.0.0 Released</span>
+        <a class="pill" href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noreferrer">Forked from Gathin23/cleanyourtv ↗</a>
+      </div>
+      <h1>A calm, bento-style home for Android TV.</h1>
+      <p class="hero-sub">
+        Lightweight <strong>~628 KB</strong> native launcher with Live Weather, For You picks, Discover Swipe,
+        RAM Boost, AI Talk, and a real Recent Apps switcher — paired with a reversible, no-root debloat toolkit.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/releases/tag/v1.0.0" target="_blank" rel="noreferrer">
+          Download BentoTV-v1.0.0.apk
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher" target="_blank" rel="noreferrer">
+          View Source on GitHub
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>Package: <code>com.virendra.bentotv</code></span>
+        <span>·</span>
+        <span>Android TV &amp; Google TV (8.0+)</span>
+        <span>·</span>
+        <span>MIT License</span>
+      </div>
+
+      <figure class="hero-frame">
+        <img src="assets/bento-home.jpg" alt="Bento TV Home Dashboard on Android TV" class="zoomable" loading="eager">
+      </figure>
+    </section>
+
+    <section id="two-parts" class="container section">
+      <div class="section-head">
+        <span class="kicker">Architecture</span>
+        <h2>Two parts, one clean TV.</h2>
+        <p>Keep what works from upstream, customize what you see every day.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-tag">Part 1 · Same as upstream</div>
+          <h3>Debloat Toolkit</h3>
+          <p>
+            Works identically to <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noreferrer">Gathin23/cleanyourtv</a>.
+            Disables telemetry, sponsored rows, and preloaded bloat over Wi-Fi using <code>pm disable-user</code>.
+          </p>
+          <ul class="clean-list">
+            <li>No root, no cable, nothing uninstalled</li>
+            <li>Automatic package &amp; settings backup first</li>
+            <li>One-command restore script anytime</li>
+            <li>Tested model lists in <code>examples/</code></li>
+          </ul>
+        </article>
+
+        <article class="card card-highlight">
+          <div class="card-tag card-tag-accent">Part 2 · Modified &amp; rebranded</div>
+          <h3>Bento TV Launcher</h3>
+          <p>
+            Our standalone launcher inside <code>launcher/</code>, rebranded to <strong>Bento TV</strong>
+            (<code>com.virendra.bentotv</code>) with the Bento dashboard enabled by default.
+          </p>
+          <ul class="clean-list">
+            <li>Pure Java, R8-minified APK (~628 KB)</li>
+            <li>Built for smooth D-pad navigation &amp; 1 GB RAM TVs</li>
+            <li>44 JVM unit test suites, 0 lint errors</li>
+            <li>Optional Classic Apple TV layout built in</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="container section">
+      <div class="section-head">
+        <span class="kicker">Launcher Features</span>
+        <h2>Everything you want, nothing in your way.</h2>
+        <p>Click any screenshot to inspect it full screen.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="card bento-wide">
+          <img src="assets/bento-for-you.jpg" alt="For You live OTT recommendations" class="card-img zoomable" loading="lazy">
+          <div class="card-body">
+            <h3>For You</h3>
+            <p>Live OTT recommendations that deep-link straight into the streaming apps installed on your TV.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/bento-swipe.jpg" alt="Discover Swipe 12-card deck" class="card-img zoomable" loading="lazy">
+          <div class="card-body">
+            <h3>Discover Swipe</h3>
+            <p>A 12-card Like/Pass rating deck that learns your taste locally on the device.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/bento-boost.jpg" alt="RAM Boost card on Bento Home" class="card-img zoomable" loading="lazy">
+          <div class="card-body">
+            <h3>RAM Boost</h3>
+            <p>One-press background memory cleanup displaying real measured MB freed.</p>
+          </div>
+        </article>
+
+        <article class="card bento-wide">
+          <img src="assets/bento-ai-talk.jpg" alt="AI Talk focused on Bento Home" class="card-img zoomable" loading="lazy">
+          <div class="card-body">
+            <h3>AI Talk</h3>
+            <p>Fast shortcut to Google TV Gemini / Assistant with live orb/wave feedback and <code>RECOGNIZE_SPEECH</code> fallback.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/clock-screensaver.png" alt="Minimal drifting clock screensaver" class="card-img zoomable" loading="lazy">
+          <div class="card-body">
+            <h3>Clock Screensaver</h3>
+            <p>Minimal drifting clock over an ambient glow to prevent OLED/LED burn-in.</p>
+          </div>
+        </article>
+
+        <article class="card card-text">
+          <span class="kicker">Bonus</span>
+          <h3>Recent Apps Switcher</h3>
+          <p>Long-press <strong>Back</strong> to open a real switcher backed by <code>UsageStatsManager</code> and <code>LastOpened</code>, with live running-process checks and <strong>Close All Apps</strong>.</p>
+        </article>
+
+        <article class="card card-text">
+          <span class="kicker">Customization</span>
+          <h3>Themes &amp; Classic Mode</h3>
+          <p>Push colours, wallpapers, and dock layouts without rebuilding the APK. Prefer the original pitch-black layout? Set <code>"bento_home": false</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="container section">
+      <div class="section-head">
+        <span class="kicker">Quick Install</span>
+        <h2>Up and running in minutes.</h2>
+        <p>Works on Android TV and Google TV devices running Android 8.0 (API 26) or newer.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card step-card">
+          <div class="step-num">01</div>
+          <h3>Enable USB Debugging</h3>
+          <p>On your TV: <strong>Settings → Device Preferences → About</strong>, tap <strong>Build</strong> 7 times, then enable <strong>USB debugging</strong> in Developer options.</p>
+        </article>
+
+        <article class="card step-card">
+          <div class="step-num">02</div>
+          <h3>Download &amp; Install</h3>
+          <p>Grab <code>BentoTV-v1.0.0.apk</code> from GitHub Releases and sideload it over ADB (or send it to your TV with Send Files to TV).</p>
+          <div class="code-box">
+            <code id="adb-cmd">adb install -r BentoTV-v1.0.0.apk</code>
+            <button type="button" class="copy-btn" data-copy="adb-cmd">Copy</button>
+          </div>
+        </article>
+
+        <article class="card step-card">
+          <div class="step-num">03</div>
+          <h3>Set as Default Home</h3>
+          <p>Press the <strong>Home</strong> button on your remote and select <strong>Bento TV</strong>, or use the repo's <code>launcher/build-and-install.ps1</code> script for full handover.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="container section">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="card faq-item">
+          <summary>Does this require root or uninstall system apps?</summary>
+          <p>No. The debloat toolkit only uses <code>pm disable-user --user 0</code>, which is completely reversible. And the launcher APK works standalone even without debloating.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Which TVs are supported?</summary>
+          <p>Any <strong>Android TV</strong> or <strong>Google TV</strong> running Android 8.0 (API 26) or higher. Samsung (Tizen), LG (webOS), Roku, and Hisense VIDAA do not run Android APKs.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>Can I install Bento TV alongside CleanYourTV?</summary>
+          <p>Yes. Bento TV uses its own unique package name (<code>com.virendra.bentotv</code>), so it won't overwrite <code>com.gathin.tvhome</code>.</p>
+        </details>
+        <details class="card faq-item">
+          <summary>What about privacy &amp; network usage?</summary>
+          <p>No analytics, no telemetry, no ads, and no background tracking. Internet access is used only for live Open-Meteo weather and optional For You / Swipe catalog fetches.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div class="footer-left">
+      <strong>Bento TV</strong> · Forked from <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noreferrer">Gathin23/cleanyourtv</a> · MIT License
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/releases" target="_blank" rel="noreferrer">Releases</a>
+      <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/issues" target="_blank" rel="noreferrer">Issues</a>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
