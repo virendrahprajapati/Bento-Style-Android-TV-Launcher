@@ -1,27 +1,56 @@
+<h1 align="center">Bento TV</h1>
+
 <p align="center">
-  <strong>Bento-For-You</strong> · CleanYourTV Bento Fork — Strip bloatware from any Android TV or Google TV over Wi-Fi and launch into a Bento dashboard with <strong>For You</strong>, <strong>Swipe Discover</strong>, <strong>Live Weather</strong>, <strong>RAM Boost</strong>, and <strong>AI Talk</strong>.
+  A lightweight (~628 KB), bento-style Android TV &amp; Google TV launcher paired with a safe, reversible debloat toolkit.<br>
+  <strong>Forked from <a href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a></strong>
 </p>
 
 <p align="center">
+  <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-cfffcf?style=flat&labelColor=15181e" alt="Release v1.0.0"></a>
   <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/stargazers"><img src="https://img.shields.io/github/stars/virendrahprajapati/Bento-Style-Android-TV-Launcher?style=flat&cacheSeconds=1800&color=cfffcf&labelColor=15181e" alt="Stars"></a>
-  <a href="https://github.com/Gathin23/cleanyourtv"><img src="https://img.shields.io/badge/upstream-Gathin23%2Fcleanyourtv-blue?style=flat&labelColor=15181e" alt="Upstream CleanYourTV"></a>
+  <a href="https://github.com/Gathin23/cleanyourtv"><img src="https://img.shields.io/badge/forked%20from-Gathin23%2Fcleanyourtv-blue?style=flat&labelColor=15181e" alt="Forked from Gathin23/cleanyourtv"></a>
 </p>
 
 <p align="center">
-  <img src="docs/bento-home.jpg" alt="Bento-For-You home screen on Android TV with live weather, For You picks, Swipe Discover, RAM Boost, AI Talk, and a frosted-glass dock" width="800">
+  <a href="https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/releases/tag/v1.0.0"><strong>Download BentoTV-v1.0.0.apk</strong></a> ·
+  <a href="#what-you-get">Features</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#supported-tvs">Supported TVs</a> ·
+  <a href="#doing-it-by-hand">Manual setup</a>
 </p>
+
+<p align="center">
+  <img src="docs/bento-home.jpg" alt="Bento TV home screen on Android TV with live weather, For You picks, Swipe Discover, RAM Boost, AI Talk, and a frosted-glass dock" width="800">
+</p>
+
+## Two parts of this project
+
+This repository is forked from **[Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv)** and consists of two parts:
+
+| Part | Status | What it is |
+|---|---|---|
+| **Debloat Toolkit** (`tools/`, `examples/`, `PROMPT.md`) | Same as upstream | Works identically to [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) — disables telemetry, ads, and bloat over Wi-Fi using `pm disable-user`. No root, nothing uninstalled, fully reversible. |
+| **Bento TV Launcher** (`launcher/`) | Modified &amp; rebranded | Standalone launcher renamed to **Bento TV** (`com.virendra.bentotv`, `v1.0.0`, ~628 KB R8-minified APK) with the Bento Home dashboard enabled by default. |
+
+### Bento TV Launcher highlights
+
+- **Bento Home Dashboard** — Account-aware greeting, clock, date, live **Open-Meteo weather**, network pill, and Settings inside a frosted-glass hero card.
+- **For You** — Live OTT picks that deep-link straight into installed streaming apps.
+- **Discover Swipe** — 12-card Like/Pass rating deck that learns your taste locally.
+- **RAM Boost** — One-press background memory cleanup showing real measured MB freed.
+- **AI Talk** — Direct shortcut to Google TV Gemini / Assistant (`showAssist` + `RECOGNIZE_SPEECH` fallback) with an animated orb/wave overlay.
+- **Recent Apps Switcher** — Long-press **Back** to open a real switcher backed by `UsageStatsManager` / `LastOpened` with **Close All Apps**.
+- **Frosted-Glass Dock &amp; Themes** — 6-column dock, custom themes pushed without rebuilding, plus Classic Apple TV mode (`"bento_home": false`) and Clock screensaver.
 
 ## Start here
 
 | You have | Go to |
 |---|---|
-| **An Android TV or Google TV** | [Quick start](#quick-start): a coding assistant does the work in about fifteen minutes. |
+| **Just want the launcher APK** | [Download BentoTV-v1.0.0.apk](https://github.com/virendrahprajapati/Bento-Style-Android-TV-Launcher/releases/tag/v1.0.0) (`com.virendra.bentotv`). |
+| **An Android TV or Google TV** | [Quick start](#quick-start): a coding assistant does the debloat + install in about fifteen minutes. |
 | **A Samsung, LG, Roku, Vizio or Hisense VIDAA TV** | [cleanyour.tv/not-android](https://cleanyour.tv/not-android): CleanYourTV can't run there, but you can turn off the tracking with your remote. |
 | **Only an Android phone** | The community-built [Clean Your TV app](https://cleanyour.tv/app): no laptop, no coding agent. |
 | **Want to see it first** | [What you get](#what-you-get): screenshots of the new home screen. |
-
-**Official links:** [cleanyour.tv](https://cleanyour.tv) and this repo. Other domains using the name, such as
-cleanyourtv.com, are not run by this project ([#1004](https://github.com/Gathin23/cleanyourtv/issues/1004)).
 
 [How it works](#how-it-works) · [Quick start](#quick-start) · [What you get](#what-you-get) ·
 [Supported TVs](#supported-tvs) · [Doing it by hand](#doing-it-by-hand) · [The launcher](#the-launcher) ·
